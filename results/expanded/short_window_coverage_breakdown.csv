@@ -1,0 +1,3 @@
+subset,analysis,windows,tracks,stay_windows,cross_windows,stay_tracks,cross_tracks,status,window_auc,track_auc,balanced_accuracy,cross_recall,cross_f1,threshold_selected_on_validation
+original_people_all_short_windows,descriptive coverage breakdown; not used for tuning,360,28,33,327,3,25,ok,0.8515429524603837,0.9466666666666667,0.8081734778982486,0.7981651376146789,0.8787878787878788,0.41460099816322327
+newly_covered_people,descriptive coverage breakdown; not used for tuning,32,13,15,17,6,7,ok,0.5803921568627451,0.6190476190476191,0.503921568627451,0.9411764705882353,0.6808510638297872,0.41460099816322327

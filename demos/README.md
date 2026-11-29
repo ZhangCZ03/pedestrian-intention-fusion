@@ -2,6 +2,8 @@
 
 Download an MP4 and open it in a local player. Videos run at source speed and retain actual predictions and errors.
 
+These videos use the original ten-sample checkpoints. The later [five-sample expanded evaluation](../docs/EXPANDED_EVALUATION.md) is a separate experiment; it does not silently replace the demo models.
+
 | Video | Target pedestrian | Ground truth | Scope |
 |---|---|---|---|
 | [0313](JAAD_0313_fusion.mp4) | `0_313_2452b` | Cross | Reuses Enzo's example; eligible pre-decision windows |

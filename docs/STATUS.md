@@ -12,6 +12,9 @@ Snapshot: November 29, 2026.
 - Exported four demos with actual predictions and display-frame records.
 - Calculated spatial maps separately for all 689 displayed frames to remove stale-map replay lag.
 - Saved checkpoints, features, verification records, and contributor attribution.
+- Added a separately retrained five-sample early evaluation: 41 people, 9 Stay cases, and 392 windows, with 15 additional checkpoints.
+- Evaluated the original frozen models on 91 all-frame tracks as a diagnostic, retaining the weak result rather than relabeling it as early success.
+- Compared the two full-fusion models at the same original 206 endpoints, with paired video-cluster intervals.
 
 ## Completed PIE work
 
@@ -22,8 +25,8 @@ Snapshot: November 29, 2026.
 ## Remaining work
 
 1. Align the team's final protocol: data and splits, box source, window duration, decision boundary, metric unit, and seed aggregation.
-2. Strengthen early-prediction evaluation beyond the current 28 pedestrians, including only three Stay cases. Any resplitting must also protect upstream head-model isolation.
-3. Optionally add all-frame evaluation, reported separately from early prediction. This archive does not claim a new all-frame fusion score.
+2. Build a genuinely larger ten-sample early benchmark. The five-sample follow-up improves coverage to 41 people, but changes observation length and still has only nine Stay cases. Any resplitting must also protect upstream head-model isolation.
+3. Investigate the weak frozen all-frame diagnostic. A separately trained all-frame benchmark has not been run; all-frame results must remain distinct from early prediction.
 4. Finish the group report and final presentation, retaining the small-sample limitations.
 5. Complete PIE Fusion: full multimodal alignment, training, and evaluation have not been done.
 

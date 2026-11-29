@@ -148,5 +148,8 @@
     "single_class_draws_omitted": 106
   },
   "all_frames_fusion_evaluated": false,
-  "pie_fusion_complete": false
+  "pie_fusion_complete": false,
+  "expanded_evaluation_report": "docs/EXPANDED_EVALUATION.md",
+  "original_ten_sample_snapshot_preserved": true,
+  "scope": "original ten-sample snapshot; expanded results stored separately"
 }

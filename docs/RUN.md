@@ -117,3 +117,24 @@ Select an eligible held-out track and specify its video and pedestrian IDs. Gene
 The saved `scene/demo_maps_fullfps/jobs.json` in the JAAD artifact archive demonstrates the required fields: IDs, first/last original frames, and source-video checksum.
 
 Additional demos do not require retraining Fusion. Preserve selection criteria and actual errors; demo selection is separate from whole-test evaluation.
+
+## Restore or reproduce the expanded evaluation
+
+The supplemental [evaluation-expansion Release](https://github.com/ZhangCZ03/pedestrian-intention-fusion/releases/tag/evaluation-expansion-2026-11-29) contains `JAAD_expanded_evaluation.zip`. It supplements the original JAAD artifacts, which remain unchanged.
+
+```powershell
+python manage.py download --kind expanded
+```
+
+Alternatively, download the ZIP and use `python manage.py restore --archive downloads/JAAD_expanded_evaluation.zip`. It restores to `artifacts/jaad-expanded-evaluation/` with the plan, all 15 short-window checkpoints, per-window predictions, matched-endpoint checks, reports, figures, and checksums.
+
+To reproduce the fixed protocol in a fresh directory after restoring the base JAAD artifacts:
+
+```powershell
+python manage.py expand --prepare-only --output artifacts/expanded-reproduction
+python manage.py expand --output artifacts/expanded-reproduction
+```
+
+The first command records coverage and hashes before training. The second trains five input controls with three seeds and five-sample pre-decision windows, runs frozen original-model all-frame diagnostics, checks original-score agreement, verifies new checkpoints, and writes the report. It uses the original split and does not retune against test results.
+
+This is a window-length/coverage sensitivity study, not a claim that the same ten-sample predictor was simply evaluated on more early tracks. See [the expanded report](EXPANDED_EVALUATION.md) for the observed limitations.

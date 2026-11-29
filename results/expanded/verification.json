@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "unit_tests_passed": 38,
+  "new_regression_tests": 6,
+  "short_window_checkpoint_windows": 392,
+  "max_abs_prediction_error": 9.193216954361816e-08,
+  "original_early_scores_reproduced_for_all_five_variants": true,
+  "all_frame_predecision_subset_matches_original": true,
+  "original_models_features_and_pose_archive_unchanged": true,
+  "split_preserved_for_upstream_isolation": true,
+  "new_window_length_selected_before_new_training": true,
+  "main_test_tracks": 41,
+  "main_test_stay_tracks": 9,
+  "all_frame_diagnostic_tracks": 91,
+  "all_frame_diagnostic_retrained": false,
+  "source_files_and_github_documentation_language": "English",
+  "coverage_and_matched_figures_visually_checked": true,
+  "team_protocol_aligned": false
+}

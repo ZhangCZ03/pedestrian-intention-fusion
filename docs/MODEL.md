@@ -6,6 +6,8 @@ For one tracked pedestrian, the model reads a recent sequence of numeric feature
 
 Each observation window contains 10 sampled points, spaced five original video frames apart. At 30 FPS, the first and last samples span about 1.5 seconds. Timing uses each source video's measured FPS.
 
+That describes the original demo model. The [expanded experiment](EXPANDED_EVALUATION.md) uses five sampled points with the same five-frame spacing, about 0.67 seconds between endpoints at 30 FPS. Extraction frequency and observation-window length are different settings.
+
 | Input | Meaning | Features per sample |
 |---|---|---:|
 | Box | Position, motion, area change, aspect ratio | 6 |
@@ -30,6 +32,8 @@ The model learns relationships from labeled training examples. It does not use a
 The same full-fusion architecture was trained with seeds 0, 1, and 2. Inputs and architecture match, while initialization, data order, and stochastic training differ. Their probabilities are averaged. For illustration, 0.8, 0.7, and 0.9 average to 0.8; these example numbers are not measured predictions.
 
 The saved validation-selected threshold is **0.3254832923**. Scores at or above it display CROSS; lower scores display STAY. Test labels were not used to choose this threshold.
+
+That threshold belongs to the original demo model. The five-sample follow-up selects its own threshold on validation, approximately **0.414601** for full fusion; the original checkpoints and demo threshold remain unchanged.
 
 P(cross) expresses the model's crossing tendency. Dedicated probability calibration has not been performed, so a score of 0.8 should not be interpreted as a guaranteed 80% real-world frequency.
 

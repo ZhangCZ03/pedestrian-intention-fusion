@@ -2,7 +2,7 @@
 
 This repository archives Chenzhe Zhang's fusion work for the 18-794 group project. A Transformer combines **bounding-box motion, body pose, head cues, and spatial context** to score whether a tracked pedestrian will cross.
 
-**Snapshot: November 29, 2026.** The JAAD prototype, internal comparisons, and four demonstration videos are complete. Broader evaluation and alignment with the team's final protocol remain pending. PIE body-pose extraction is complete; PIE Fusion is not complete.
+**Updated November 29, 2026.** The JAAD prototype, internal comparisons, demos, and a separate expanded-coverage evaluation are complete. Final team protocol alignment and a larger ten-sample early benchmark remain pending. PIE body-pose extraction is complete; PIE Fusion is not complete.
 
 ## Start here
 
@@ -11,6 +11,7 @@ This repository archives Chenzhe Zhang's fusion work for the 18-794 group projec
 | Watch the results without installing software | [Demo videos](demos/README.md) |
 | Understand the model, scores, Transformer, and AUC | [Model explained](docs/MODEL.md) |
 | Understand the results and the 28-person test set | [Results and evaluation scope](docs/RESULTS.md) |
+| Read the broader test and its less optimistic findings | [Expanded evaluation](docs/EXPANDED_EVALUATION.md) |
 | Check completed and remaining work | [Project status](docs/STATUS.md) |
 | Restore artifacts, run inference, or repeat training | [Setup and recovery](docs/RUN.md) |
 | Check feature sources and contributions | [Sources and attribution](docs/SOURCES.md) |
@@ -33,7 +34,23 @@ Open the [demo index](demos/README.md) to download an MP4 and play it locally. W
 
 **P(cross)** is the fusion output. **P(looking at car)** is a head-model input; these scores answer different questions.
 
-## Preliminary JAAD results
+## Expanded evaluation update
+
+The original split is retained to avoid placing pedestrians seen during upstream head-model training into nominally held-out folds. A preselected five-sample model was retrained to include shorter pre-decision tracks. The cadence remains one sample per five raw frames.
+
+| Full-fusion evaluation | People | Stay / Cross | Windows | Pedestrian AUC |
+|---|---:|---:|---:|---:|
+| Original ten-sample early snapshot | 28 | 3 / 25 | 206 | 0.880 |
+| New five-sample early evaluation | 41 | 9 / 32 | 392 | 0.764 |
+| Frozen original model, all-frame diagnostic | 91 | 13 / 78 | 2,112 | 0.409 |
+
+In the broader short-window test, **full fusion and box only both have pedestrian AUC 0.764**. A reliable fusion advantage is not established. Observation length and the evaluation population both change; the two early scores cannot be read as a pure effect of increasing sample count. On the same original 206 endpoints, the short model has pedestrian AUC 0.92, which is a separate 28-person result rather than the 41-person score.
+
+The poor frozen all-frame score is retained. It includes post-decision/unanchored observations, uses no all-frame retraining, and is not an early benchmark. Its pre-decision subset reproduces the original scores.
+
+See the [complete expanded report](docs/EXPANDED_EVALUATION.md), [result files](results/expanded/), and [new model/results attachment](https://github.com/ZhangCZ03/pedestrian-intention-fusion/releases/tag/evaluation-expansion-2026-11-29). The four existing demo videos still use the original ten-sample model.
+
+## Original ten-sample snapshot results
 
 Every row below is a predictor trained within this fusion study. These are internal controls, not the teammates' separately reported results. Metrics use the average predictions of three models, evaluated on the same strictly pre-decision windows.
 

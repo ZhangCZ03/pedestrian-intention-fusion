@@ -1,8 +1,10 @@
 # Results and evaluation scope
 
+This document preserves the original ten-sample snapshot. The separate [expanded evaluation](EXPANDED_EVALUATION.md) covers 41 people with five-sample observations and does not reproduce an overall pedestrian-AUC advantage for full fusion. Its frozen all-frame diagnostic also reveals weak generalization beyond the original temporal scope.
+
 ## Supported conclusion
 
-The prototype runs end to end. On the current small test set, full fusion improves the point estimates over box only. Spatial context is a promising additional input, but full fusion does not outperform every simpler combination on every metric.
+The prototype runs end to end. On the original small test set, full fusion improves the point estimates over box only. Spatial context is a promising additional input, but full fusion does not outperform every simpler combination on every metric. The broader follow-up limits the strength of this initial finding.
 
 There are only three Stay pedestrians in the test set and one in validation. Scores and the chosen classification threshold can be sensitive to a few individuals. These results remain preliminary.
 

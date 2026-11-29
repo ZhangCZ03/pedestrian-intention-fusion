@@ -1,0 +1,81 @@
+{
+  "dataset": "JAAD",
+  "created_date": "2026-11-29",
+  "selected_before_new_model_training": true,
+  "window_length_selected_for_coverage_not_test_scores": true,
+  "original_split_retained": true,
+  "head_model": "Enzo original stage-2; original held-out test remains held out",
+  "seed_values": [
+    0,
+    1,
+    2
+  ],
+  "max_epochs": 40,
+  "patience": 6,
+  "stride_source_frames": 5,
+  "primary_expansion": {
+    "name": "short_window_early",
+    "length": 5,
+    "strictly_before_decision": true,
+    "threshold_and_checkpoint_selection": "validation only",
+    "test": {
+      "windows": 392,
+      "tracks": 41,
+      "stay_windows": 48,
+      "cross_windows": 344,
+      "stay_tracks": 9,
+      "cross_tracks": 32
+    }
+  },
+  "original_reference": {
+    "length": 10,
+    "test": {
+      "windows": 206,
+      "tracks": 28,
+      "stay_windows": 18,
+      "cross_windows": 188,
+      "stay_tracks": 3,
+      "cross_tracks": 25
+    }
+  },
+  "secondary_expansion": {
+    "name": "frozen_checkpoint_all_frame_diagnostic",
+    "length": 10,
+    "retrained": false,
+    "threshold": "original validation-selected thresholds kept",
+    "is_early_prediction_benchmark": false
+  },
+  "fair_comparison": "Compare old and short-window predictions at the same 206 old endpoints as a separate analysis.",
+  "bootstrap": {
+    "unit": "video cluster",
+    "draws": 3000,
+    "seed": 20261129,
+    "paired_across_variants": true
+  },
+  "protected_original_sha256": {
+    "output\\jaad-fusion\\training\\box_body_seed0.pt": "0bd7a585ffe74bc4a85f607544e5145a7f9bde328c6a56ceaf857ccfb8d68020",
+    "output\\jaad-fusion\\training\\box_body_seed1.pt": "352a8e70d3f59025a9aa8722251332aba5f6f47238be9842da5b867dd5ca54c1",
+    "output\\jaad-fusion\\training\\box_body_seed2.pt": "f53df6ca70c6f12797ef767c57b993e2592aa3c85da3e4059a34ab20a22c2c4d",
+    "output\\jaad-fusion\\training\\box_head_seed0.pt": "ad589021cfd6c51843c89f1f57b07cd1bd6a05ca1c63c39d385b7ad30077b7b3",
+    "output\\jaad-fusion\\training\\box_head_seed1.pt": "99ffacdf6bc48070942b76599f77648f70e54a476a7fa6442180e71f5e46f297",
+    "output\\jaad-fusion\\training\\box_head_seed2.pt": "7d16a675d6b1322663e6ed622d09f635295a06c51b44176f8ca6e594895c0d4d",
+    "output\\jaad-fusion\\training\\box_only_seed0.pt": "97f6a62dfb7fe3e10beaaacf964021763d15cb69318934e0a82c44dd92b92565",
+    "output\\jaad-fusion\\training\\box_only_seed1.pt": "5ae39dd798175d014f899700fbed57d972a073e31c9fc4c80459bc03bfd47528",
+    "output\\jaad-fusion\\training\\box_only_seed2.pt": "2ba2cbb833bdc36b3e5ab326f88d0775850f61c2a47871567adaebeb4e569b60",
+    "output\\jaad-fusion\\training\\box_scene_seed0.pt": "1aa8e07949f9b9235a1df40e1418e6c4d897d99b2749c87184fbcc324f636102",
+    "output\\jaad-fusion\\training\\box_scene_seed1.pt": "a64d922c85c2a5e9aafd66cb87b67dc7147dfdea15af822059591d8b38587f35",
+    "output\\jaad-fusion\\training\\box_scene_seed2.pt": "1a41b7ca3488bd42c7e89a56e3cd45f8de6fc8b0c8bfbe5a44ea1893bf12528d",
+    "output\\jaad-fusion\\training\\full_fusion_seed0.pt": "fe9b700b1b52329316c4bfd9a80c14255ffacc0687ee6fe4f37201e1b87d0ad4",
+    "output\\jaad-fusion\\training\\full_fusion_seed1.pt": "3ade3821b0bf4d0ab6fbef179ed4d8dd191804e13267dded04b2fa1329ad7803",
+    "output\\jaad-fusion\\training\\full_fusion_seed2.pt": "307294c2f766f18f5e2657e516c64b79aeef6624b96b55c40aaa1eb377f78478",
+    "output\\jaad-fusion\\training\\results.json": "788e7238f7c04fff3f30d3d6d5a37c8851d31bea5a7b1a94dbbb75b1a4f7e28a",
+    "output\\jaad-fusion\\inputs\\head_features.csv": "859e4ef1fe9c87a786caf93c7930094d0da06540730c034b726bada583f1cdb1",
+    "output\\jaad-fusion\\scene\\scene_features.csv": "fc5003c270d62032740e43646ad2857f20d0190f999f7086ddde9eda607a994d",
+    "pose_pickles.zip": "f3a0d95ed31689fba02ad805ffae6d57bce77b0ef0aadae184243463fae9723c"
+  },
+  "not_claimed": [
+    "unseen upstream features for pooled cross-validation",
+    "common team protocol alignment",
+    "fixed lead-time success from rolling AUC"
+  ]
+}

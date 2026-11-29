@@ -12,5 +12,8 @@
     "restore_and_run": "manage.py",
     "videos": "demos/README.md"
   },
-  "language": "English"
+  "language": "English",
+  "expanded_evaluation_report": "docs/EXPANDED_EVALUATION.md",
+  "original_ten_sample_snapshot_preserved": true,
+  "expanded_evaluation_complete": true
 }

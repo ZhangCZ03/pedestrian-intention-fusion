@@ -17,6 +17,10 @@ Start with the root [README](../README.md), [model explanation](../docs/MODEL.md
 | `cache_demo_scene.py` | Generate spatial maps for every requested replay frame |
 | `verify_jaad.py` | Verify feature integrity and reproduce saved test-window predictions |
 | `report_jaad.py` | Aggregate metrics, bootstrap, plot, and write English reports |
+| `evaluation_expansion.py` | Frozen-model diagnostics, short-window summaries, paired video bootstrap, and matched endpoints |
+| `expansion_report.py` | Write the expanded evaluation report and figures without retuning |
+| `expansion_pipeline.py` | Reproduce the fixed five-sample expansion while preserving the original split and artifacts |
+| `package_expansion.py` | Archive the separate expanded experiment with member checksums and English-only publication checks |
 
 `pie_dataset.py`, `pie_pose.py`, `pie_fetch.py`, and `verify_pie.py` preserve the completed PIE body-pose implementation. JAAD also reuses their video-reading, JSON, and skeleton utilities. Their presence does not imply completed PIE Fusion.
 

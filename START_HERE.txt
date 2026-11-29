@@ -21,4 +21,7 @@ spatial extraction, and PIE body-pose extraction. See docs/SOURCES.md.
 
 The 0.88 pedestrian AUC is a preliminary result from 28 test pedestrians,
 including only three Stay cases. It is not a verified final team benchmark.
+A later five-sample early evaluation covers 41 people, including nine Stay cases.
+Full fusion and box only both have pedestrian AUC about 0.764 there.
+Read docs/EXPANDED_EVALUATION.md for this follow-up and the weak all-frame diagnostic.
 Raw datasets and AWS credentials are not included.

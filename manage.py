@@ -112,7 +112,7 @@ def download(kind):
     for item in selected:
         archive = directory / item['name']
         if not archive.exists():
-            subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO,
+            subprocess.run(['gh', 'release', 'download', item.get('release_tag', TAG), '--repo', REPO,
                             '--pattern', item['name'], '--dir', str(directory)], check=True)
         restore(archive)
 
@@ -176,12 +176,21 @@ def train(args):
 
 def info():
     print('JAAD Fusion archive | 2026-11-29')
-    print('Read README.md; videos are in demos/; detailed Chinese guides are in docs/.')
+    print('Read README.md; videos are in demos/; English guides are in docs/.')
     for item in assets():
         directory = ARTIFACTS / item['destination']
         print(f"{item['kind']}: {'restored' if directory.is_dir() else 'not restored'} | {item['name']}")
     print('JAAD: runnable prototype; team evaluation alignment is still pending.')
     print('PIE: body-pose extraction complete; PIE Fusion is not complete.')
+
+
+def expand(args):
+    base = jaad()
+    output = (args.output or ARTIFACTS / 'jaad-expanded-evaluation').resolve()
+    options = ['--base', base, '--output', output]
+    if args.prepare_only:
+        options.append('--prepare-only')
+    run_module('fusion.expansion_pipeline', options)
 
 
 def main():
@@ -191,7 +200,7 @@ def main():
     restore_parser = sub.add_parser('restore', help='Verify and restore one saved result ZIP')
     restore_parser.add_argument('--archive', type=Path, required=True)
     download_parser = sub.add_parser('download', help='Download private Release assets using your GitHub login, then restore')
-    download_parser.add_argument('--kind', choices=['jaad', 'pie', 'all'], default='jaad')
+    download_parser.add_argument('--kind', choices=['jaad', 'pie', 'expanded', 'all'], default='jaad')
     sub.add_parser('verify', help='Check JAAD feature integrity and reproduce all saved test predictions')
     demo_parser = sub.add_parser('demo', help='Open the saved Fusion models on a prepared example')
     demo_parser.add_argument('--video', default='0085')
@@ -201,6 +210,9 @@ def main():
     train_parser = sub.add_parser('train', help='Repeat the five internal comparisons in a new output directory')
     train_parser.add_argument('--output', type=Path)
     train_parser.add_argument('--epochs', type=int, default=40)
+    expand_parser = sub.add_parser('expand', help='Run the fixed short-window expansion and frozen-model diagnostics')
+    expand_parser.add_argument('--output', type=Path)
+    expand_parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
     try:
         if args.command == 'info':
@@ -215,6 +227,8 @@ def main():
             demo(args)
         elif args.command == 'train':
             train(args)
+        elif args.command == 'expand':
+            expand(args)
     except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         parser.exit(1, f'{error}\n')
 

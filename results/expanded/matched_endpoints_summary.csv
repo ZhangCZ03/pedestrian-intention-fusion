@@ -1,0 +1,3 @@
+variant,windows,tracks,stay_windows,cross_windows,stay_tracks,cross_tracks,status,window_auc,track_auc,balanced_accuracy,cross_recall,cross_f1,threshold_selected_on_validation,track_auc_ci_low,track_auc_ci_high,paired_track_auc_delta_vs_reference,paired_delta_ci_low,paired_delta_ci_high
+original_10,206,28,18,188,3,25,ok,0.8404255319148936,0.88,0.79048463356974,0.8031914893617021,0.880466472303207,0.3254832923412323,0.6533386752136753,1.0,0.0,0.0,0.0
+short_5,206,28,18,188,3,25,ok,0.841016548463357,0.9199999999999999,0.83274231678487,0.776595744680851,0.8690476190476191,0.41460099816322327,0.75,1.0,0.039999999999999925,0.0,0.16666666666666663

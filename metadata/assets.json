@@ -22,6 +22,19 @@
       "language": "English",
       "member_checksums": 76,
       "original_local_archive_sha256": "3cacc7c8b95a753ac177fac355d330cace30fdf5b4638af2cdd1215122209163"
+    },
+    {
+      "kind": "expanded",
+      "name": "JAAD_expanded_evaluation.zip",
+      "bytes": 11034794,
+      "sha256": "4bc19ca2282564eb413ff05740e8119e80ceb6deb9ab670ec172d015db191500",
+      "destination": "jaad-expanded-evaluation",
+      "release_tag": "evaluation-expansion-2026-11-29",
+      "language": "English",
+      "member_checksums": 121,
+      "verified": true,
+      "original_experiment_replaced": false,
+      "all_frame_is_diagnostic": true
     }
   ]
 }
