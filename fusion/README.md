@@ -1,0 +1,31 @@
+# Source code map
+
+Start with the root [README](../README.md), [model explanation](../docs/MODEL.md), and `manage.py` command entry point.
+
+| File | Purpose |
+|---|---|
+| `data.py` | Restricted pose loading, box/body features, keyed joins, temporal windows |
+| `jaad_inputs.py` | Enzo head-feature alignment and explicit missingness |
+| `model.py` | Group encoders, two-layer Transformer, classifier |
+| `run.py` | Training, validation-only checkpoint/threshold selection, three seeds, internal controls |
+| `scene_extract.py` | Frozen segmentation/depth feature extraction, checked against the recorded source hash |
+| `fetch_scene_models.py` | Download pinned upstream model revisions and verify file hashes |
+| `demo.py` | Compute saved-model predictions and display/export replay |
+| `display_track.py` | Offline replay geometry interpolation |
+| `head_visual.py` | Head preview, box, and direction visualization with honest missingness |
+| `scene_replay.py` | Exact-current-frame spatial lookup, without stale-map reuse |
+| `cache_demo_scene.py` | Generate spatial maps for every requested replay frame |
+| `verify_jaad.py` | Verify feature integrity and reproduce saved test-window predictions |
+| `report_jaad.py` | Aggregate metrics, bootstrap, plot, and write English reports |
+
+`pie_dataset.py`, `pie_pose.py`, `pie_fetch.py`, and `verify_pie.py` preserve the completed PIE body-pose implementation. JAAD also reuses their video-reading, JSON, and skeleton utilities. Their presence does not imply completed PIE Fusion.
+
+Only human-readable report output in `run.py` and `report_jaad.py` was adapted to English for publication. Training, scoring, and bootstrap calculations remain unchanged. Historical packaging scripts are retained in the local archive, rather than published here with workspace-specific assumptions.
+
+Run existing checks after installing root dependencies:
+
+```powershell
+python -m unittest discover -s fusion -t . -p "test_*.py" -q
+```
+
+Use `python manage.py verify` for complete saved-feature and checkpoint verification. These checks establish implementation/file consistency, not large-sample generalization.

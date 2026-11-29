@@ -1,0 +1,57 @@
+{
+  "input_features_verified": true,
+  "rows": 23012,
+  "coverage": {
+    "train": {
+      "source_rows": 15780,
+      "head_available": 10690,
+      "spatial_available": 15532
+    },
+    "val": {
+      "source_rows": 3407,
+      "head_available": 2520,
+      "spatial_available": 3390
+    },
+    "test": {
+      "source_rows": 3825,
+      "head_available": 2904,
+      "spatial_available": 3788
+    }
+  },
+  "all_cue_keys_match": true,
+  "all_scene_bounds_checked": true,
+  "source_fps_matches": true,
+  "scene_source_checksum_matches": true,
+  "extractor_code_matches_recorded_version": true,
+  "checkpoint_roundtrip_verified": true,
+  "evaluated_windows": 206,
+  "max_abs_prediction_error": 1.0422388707631569e-07,
+  "all_test_windows_strictly_before_decision": true,
+  "live_demo_computes_the_saved_models_predictions": true,
+  "verified": true,
+  "demos_verified": true,
+  "unit_tests_passed": 23,
+  "test_selection_and_thresholds_use_validation_only": true,
+  "demo_contains_honest_errors": true,
+  "team_protocol_aligned": false,
+  "verification_scope": "Feature integrity, checkpoint inference and media checks; not validation of team-wide protocol alignment.",
+  "head_visualization_verified": true,
+  "additional_head_visual_unit_tests_passed": 3,
+  "head_visualization_preserves_all_fusion_predictions": true,
+  "head_display_values_verified_against_enzo_pkl": true,
+  "display_interpolation_verified": true,
+  "additional_display_unit_tests_passed": 3,
+  "demo_playback_uses_source_fps": true,
+  "display_only_future_geometry_never_used_by_classifier": true,
+  "spatial_demo_current_frame_verified": true,
+  "spatial_demo_frames_verified": 689,
+  "additional_scene_replay_unit_tests_passed": 3,
+  "original_feature_table_weights_and_results_unchanged": true,
+  "fresh_exact_source_frame_scene_inference_verified": true,
+  "fresh_scene_inference_check_frames": [
+    52,
+    172
+  ],
+  "presentation_labels_use_module_names": true,
+  "contributor_attribution_retained_in_report": true
+}

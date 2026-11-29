@@ -1,0 +1,45 @@
+{
+  "saved_date": "2026-11-29",
+  "publication_language": "English",
+  "all_text_and_filenames_checked_for_Chinese": true,
+  "release_text_checked_for_Chinese": true,
+  "existing_unit_tests_passed": 32,
+  "markdown_relative_links_checked": true,
+  "unsafe_zip_paths_rejected": 5,
+  "model_feature_prediction_media_and_nested_pose_archives_unchanged": true,
+  "only_report_language_adapted_in_run_and_report_generators": true,
+  "checkpoint_verification": {
+    "input_features_verified": true,
+    "rows": 23012,
+    "coverage": {
+      "train": {
+        "source_rows": 15780,
+        "head_available": 10690,
+        "spatial_available": 15532
+      },
+      "val": {
+        "source_rows": 3407,
+        "head_available": 2520,
+        "spatial_available": 3390
+      },
+      "test": {
+        "source_rows": 3825,
+        "head_available": 2904,
+        "spatial_available": 3788
+      }
+    },
+    "all_cue_keys_match": true,
+    "all_scene_bounds_checked": true,
+    "source_fps_matches": true,
+    "scene_source_checksum_matches": true,
+    "extractor_code_matches_recorded_version": true,
+    "checkpoint_roundtrip_verified": true,
+    "evaluated_windows": 206,
+    "max_abs_prediction_error": 1.0422388707631569e-07,
+    "all_test_windows_strictly_before_decision": true,
+    "live_demo_computes_the_saved_models_predictions": true,
+    "verified": true
+  },
+  "team_evaluation_alignment_verified": false,
+  "credentials_included": false
+}

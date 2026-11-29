@@ -1,0 +1,70 @@
+{
+  "segformer-b0-cityscapes": {
+    "repository": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+    "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+    "files": [
+      {
+        "name": "config.json",
+        "bytes": 1680,
+        "sha256": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "bytes": 272,
+        "sha256": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7"
+      },
+      {
+        "name": "pytorch_model.bin",
+        "bytes": 14957601,
+        "sha256": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+      }
+    ],
+    "model_type": "segformer",
+    "depth_estimation_type": null,
+    "id2label": {
+      "0": "road",
+      "1": "sidewalk",
+      "2": "building",
+      "3": "wall",
+      "4": "fence",
+      "5": "pole",
+      "6": "traffic light",
+      "7": "traffic sign",
+      "8": "vegetation",
+      "9": "terrain",
+      "10": "sky",
+      "11": "person",
+      "12": "rider",
+      "13": "car",
+      "14": "truck",
+      "15": "bus",
+      "16": "train",
+      "17": "motorcycle",
+      "18": "bicycle"
+    }
+  },
+  "depth-anything-v2-small": {
+    "repository": "depth-anything/Depth-Anything-V2-Small-hf",
+    "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "files": [
+      {
+        "name": "config.json",
+        "bytes": 950,
+        "sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "bytes": 775,
+        "sha256": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 99173660,
+        "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+      }
+    ],
+    "model_type": "depth_anything",
+    "depth_estimation_type": null,
+    "id2label": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "saved_date": "2026-11-29",
+  "jaad_prototype_complete": true,
+  "team_evaluation_aligned": false,
+  "pie_pose_extraction_complete": true,
+  "pie_fusion_complete": false,
+  "model_or_feature_data_changed_by_archiving": false,
+  "raw_source_videos_included": false,
+  "aws_credentials_included": false,
+  "entry_points": {
+    "read": "README.md",
+    "restore_and_run": "manage.py",
+    "videos": "demos/README.md"
+  },
+  "language": "English"
+}

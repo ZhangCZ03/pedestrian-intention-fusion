@@ -1,0 +1,163 @@
+{
+  "language": "English",
+  "files": [
+    {
+      "file": "fusion/__init__.py",
+      "saved_sha256": "4a45253305a6a5977319b5dc87ab42d6f2e7699f68a807017e951aed69e2efc4",
+      "original_sha256": "4a45253305a6a5977319b5dc87ab42d6f2e7699f68a807017e951aed69e2efc4",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/cache_demo_scene.py",
+      "saved_sha256": "b2a65b710764b12f53f0f5f08dcb9c4e2212affc9f3de6ecdd7580edc38947a7",
+      "original_sha256": "b2a65b710764b12f53f0f5f08dcb9c4e2212affc9f3de6ecdd7580edc38947a7",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/data.py",
+      "saved_sha256": "d1afe59aecc29f8188bf5723d463b41bac849158ad9e6c691aeb28c5fbfa4093",
+      "original_sha256": "d1afe59aecc29f8188bf5723d463b41bac849158ad9e6c691aeb28c5fbfa4093",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/demo.py",
+      "saved_sha256": "b96bc4c1c75de414aa264c7401f88df019e80ab940fdfee97fcfec5813591629",
+      "original_sha256": "b96bc4c1c75de414aa264c7401f88df019e80ab940fdfee97fcfec5813591629",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/display_track.py",
+      "saved_sha256": "2cab31c7d3c6e89b2a40f4a35af6036b3c9736d90064994ec9d486e36529972c",
+      "original_sha256": "2cab31c7d3c6e89b2a40f4a35af6036b3c9736d90064994ec9d486e36529972c",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/download_jaad.py",
+      "saved_sha256": "b7dd6ffda96473c859504ec79e9c567a6947aaa1912a8e3e266e236c2731c4d0",
+      "original_sha256": "b7dd6ffda96473c859504ec79e9c567a6947aaa1912a8e3e266e236c2731c4d0",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/fetch_scene_models.py",
+      "saved_sha256": "4793ac0e35052343a17adab5a457db4b268cd39e7fd0be390c23c3787ed34057",
+      "original_sha256": "4793ac0e35052343a17adab5a457db4b268cd39e7fd0be390c23c3787ed34057",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/head_visual.py",
+      "saved_sha256": "e2b5961d172669e71f660283cafc2edb7d53ba2b6db9fe6d7852992aedf70a29",
+      "original_sha256": "e2b5961d172669e71f660283cafc2edb7d53ba2b6db9fe6d7852992aedf70a29",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/jaad_inputs.py",
+      "saved_sha256": "38c4e6acf335fb08b55bcc8f5e74cbd77d76173e567e86c33154de7d5f284ae4",
+      "original_sha256": "38c4e6acf335fb08b55bcc8f5e74cbd77d76173e567e86c33154de7d5f284ae4",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/model.py",
+      "saved_sha256": "c0e6ad2a1a56b8face0bc32d9b9af75dee62fc6acc52e640a5511f784ed988f9",
+      "original_sha256": "c0e6ad2a1a56b8face0bc32d9b9af75dee62fc6acc52e640a5511f784ed988f9",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/pie_dataset.py",
+      "saved_sha256": "73c17ca3a6b2a6ec270a34a532b90bd572d89186a4efa3148589d5fcbbbaf308",
+      "original_sha256": "73c17ca3a6b2a6ec270a34a532b90bd572d89186a4efa3148589d5fcbbbaf308",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/pie_fetch.py",
+      "saved_sha256": "f5ae716a794a8ddf6688b16748c8b47aec7ae2ebf5228d68ed9dc5d7c88a786c",
+      "original_sha256": "f5ae716a794a8ddf6688b16748c8b47aec7ae2ebf5228d68ed9dc5d7c88a786c",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/pie_pose.py",
+      "saved_sha256": "7f1b1aca1891f406c69b1856417b7c24e832750c33327c0d964b7b4b1133b644",
+      "original_sha256": "7f1b1aca1891f406c69b1856417b7c24e832750c33327c0d964b7b4b1133b644",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/report_jaad.py",
+      "saved_sha256": "b4d737896db898a628a2659fbabe0c16a67c1977dbbb668d58d1fcf0ffbd8801",
+      "original_sha256": "57a9c6c6ee3433de719624a5944b90815428d1d7f57cc5fbf86dd56461628d80",
+      "English_report_output_adapted": true
+    },
+    {
+      "file": "fusion/run.py",
+      "saved_sha256": "7037c786e2331b3bea1ca6fb8b1f4ac1ba9abe7d5b4ffe41a20b43fa7a895efe",
+      "original_sha256": "6d76a7a424015461ec02e4ca2fb2b11e688d69e1b49e5fe605e8884f623c0c23",
+      "English_report_output_adapted": true
+    },
+    {
+      "file": "fusion/scene_extract.py",
+      "saved_sha256": "8e1d83537a1d64ae5ae7dbc6dae125154a5c1ceecb3248b9bbee76c0804ddf44",
+      "original_sha256": "8e1d83537a1d64ae5ae7dbc6dae125154a5c1ceecb3248b9bbee76c0804ddf44",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/scene_replay.py",
+      "saved_sha256": "3796de3f1fedeb9d179b232c7ae3559f7f1b02a8a98591434c278433375753db",
+      "original_sha256": "3796de3f1fedeb9d179b232c7ae3559f7f1b02a8a98591434c278433375753db",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_display_track.py",
+      "saved_sha256": "5d01eecb16f3109754e539963d7ca3d06e3db23f3eb7f726282ef4ee6fd9d86d",
+      "original_sha256": "5d01eecb16f3109754e539963d7ca3d06e3db23f3eb7f726282ef4ee6fd9d86d",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_head_visual.py",
+      "saved_sha256": "2000fa9399e85cfb87b56ce7a5e536d10d24319feed29b1b6a31af088624e929",
+      "original_sha256": "2000fa9399e85cfb87b56ce7a5e536d10d24319feed29b1b6a31af088624e929",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_integrity.py",
+      "saved_sha256": "830660739b3dbf4c153202031b2c27041dd9d2fcf963fafbdf881fabf1287d6c",
+      "original_sha256": "830660739b3dbf4c153202031b2c27041dd9d2fcf963fafbdf881fabf1287d6c",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_jaad_inputs.py",
+      "saved_sha256": "7e4f7d0f8c52dbb882b72aa07d0425828c426da90f81656209439e7e4451de32",
+      "original_sha256": "7e4f7d0f8c52dbb882b72aa07d0425828c426da90f81656209439e7e4451de32",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_pie_pose.py",
+      "saved_sha256": "b0234bbb37bcfc3b32f424da628796d10ffceda9b27dd54fcb1b7f3fd37befe4",
+      "original_sha256": "b0234bbb37bcfc3b32f424da628796d10ffceda9b27dd54fcb1b7f3fd37befe4",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_scene_extract.py",
+      "saved_sha256": "404a60797824ba937d53ad91249355f38a25648239695f92d27fa2bb16b518f5",
+      "original_sha256": "404a60797824ba937d53ad91249355f38a25648239695f92d27fa2bb16b518f5",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/test_scene_replay.py",
+      "saved_sha256": "8a565b48bf3b5def4ed3839dfe525f10beda43622fd27be5b8b5250f297c953e",
+      "original_sha256": "8a565b48bf3b5def4ed3839dfe525f10beda43622fd27be5b8b5250f297c953e",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/verify_jaad.py",
+      "saved_sha256": "8ac16a00a0dc1c437f1666b47e305f9247d860cfb3f29472148a36422419ebd3",
+      "original_sha256": "8ac16a00a0dc1c437f1666b47e305f9247d860cfb3f29472148a36422419ebd3",
+      "English_report_output_adapted": false
+    },
+    {
+      "file": "fusion/verify_pie.py",
+      "saved_sha256": "2581833f508665185ab0173630bcb6305015dcb3720283d85da51f5c65e8ba28",
+      "original_sha256": "2581833f508665185ab0173630bcb6305015dcb3720283d85da51f5c65e8ba28",
+      "English_report_output_adapted": false
+    }
+  ],
+  "prediction_implementation_unchanged": true,
+  "report_output_only_adapted": true
+}

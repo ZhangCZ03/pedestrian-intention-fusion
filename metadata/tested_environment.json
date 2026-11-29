@@ -1,0 +1,15 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.14.0",
+    "scikit-learn": "1.9.1",
+    "opencv-python": "4.13.0.92",
+    "matplotlib": "3.10.9",
+    "imageio-ffmpeg": "0.8.2",
+    "transformers": "4.57.3"
+  },
+  "scope": "Local CPU replay, checkpoint verification and archive preparation; GPU extraction versions remain in original artifacts."
+}

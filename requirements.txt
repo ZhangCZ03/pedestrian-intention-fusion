@@ -1,0 +1,5 @@
+-r fusion/requirements.txt
+torch>=2.6
+opencv-python>=4.8
+matplotlib>=3.7
+imageio-ffmpeg>=0.5

@@ -1,0 +1,27 @@
+{
+  "saved_date": "2026-11-29",
+  "repository": "ZhangCZ03/pedestrian-intention-fusion",
+  "release_tag": "archive-2026-11-29",
+  "assets": [
+    {
+      "kind": "jaad",
+      "name": "JAAD_fusion_results.zip",
+      "bytes": 158891468,
+      "sha256": "912c454b3c14f9d17184fbe5cfc549f93dd692fd835c9c3e7131dbe8d55f3b23",
+      "destination": "jaad-fusion",
+      "language": "English",
+      "member_checksums": 182,
+      "original_local_archive_sha256": "3320bc7734eb5fa4e0f95761132304ea5c84bad4f09c179d4db63129280b7967"
+    },
+    {
+      "kind": "pie",
+      "name": "PIE_pose_results.zip",
+      "bytes": 53093446,
+      "sha256": "d36eb512627c9b38d760ebd68a69aa18a2131b675fef8810d10d7ba5286a52e1",
+      "destination": "pie-pose",
+      "language": "English",
+      "member_checksums": 76,
+      "original_local_archive_sha256": "3cacc7c8b95a753ac177fac355d330cace30fdf5b4638af2cdd1215122209163"
+    }
+  ]
+}

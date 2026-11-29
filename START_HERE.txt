@@ -1,0 +1,24 @@
+PEDESTRIAN INTENTION FUSION ARCHIVE
+Snapshot: November 29, 2026
+
+1. Watch first: open the four MP4 files in demos/.
+2. Read README.md for the project overview and links.
+3. Read docs/MODEL.md for a plain-language explanation of scoring.
+4. Read docs/RESULTS.md for the results, sample counts, and limitations.
+5. Read docs/RUN.md to recover checkpoints/features or run the saved model.
+6. Read docs/STATUS.md for unfinished work.
+
+JAAD: runnable fusion prototype and demos complete; final evaluation pending.
+PIE: body-pose extraction complete; PIE Fusion not complete.
+
+The single-file backup includes the two artifact ZIPs in downloads/.
+The GitHub repository stores code, documents, figures, and videos;
+large model/data archives are attached to its Release.
+
+Contributions: Sumin - JAAD box/body inputs; Enzo - JAAD head inputs.
+This work - alignment, fusion, training, evaluation, demos, independent
+spatial extraction, and PIE body-pose extraction. See docs/SOURCES.md.
+
+The 0.88 pedestrian AUC is a preliminary result from 28 test pedestrians,
+including only three Stay cases. It is not a verified final team benchmark.
+Raw datasets and AWS credentials are not included.

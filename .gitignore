@@ -1,0 +1,24 @@
+# Local environments, recovered artifacts and source datasets
+.venv/
+.venv-scene/
+__pycache__/
+*.py[cod]
+artifacts/
+downloads/
+datasets/
+settings.local.json
+*.zip
+*.pkl
+*.pt
+*.pth
+*.npz
+
+# Credentials and machine-specific state
+.env
+.env.*
+*.pem
+*.key
+.aws/
+.ssh/
+.DS_Store
+Thumbs.db
