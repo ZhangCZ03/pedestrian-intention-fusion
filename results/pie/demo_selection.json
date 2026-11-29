@@ -1,0 +1,53 @@
+{
+  "selection": "Before fusion test predictions, choose 2 Cross and 2 Stay tracks by visible-face/size metadata and valid history; distinct videos; preserve prediction errors.",
+  "jobs": [
+    {
+      "video_id": "set03/video_0015",
+      "ped_id": "3_15_829",
+      "label": 1,
+      "dp": 3223,
+      "first_frame": 3135,
+      "last_frame": 3280,
+      "face_visibility_score": 1.0,
+      "median_native_height": 484.7600402832031,
+      "eligible_windows": 165,
+      "quality_score": 145.0
+    },
+    {
+      "video_id": "set03/video_0019",
+      "ped_id": "3_19_994",
+      "label": 0,
+      "dp": 8016,
+      "first_frame": 7930,
+      "last_frame": 8015,
+      "face_visibility_score": 0.9722222222222222,
+      "median_native_height": 438.4649658203125,
+      "eligible_windows": 120,
+      "quality_score": 141.06871880425348
+    },
+    {
+      "video_id": "set03/video_0013",
+      "ped_id": "3_13_813",
+      "label": 1,
+      "dp": 18500,
+      "first_frame": 18410,
+      "last_frame": 18560,
+      "face_visibility_score": 0.9838709677419355,
+      "median_native_height": 469.6100158691406,
+      "eligible_windows": 100,
+      "quality_score": 143.38709677419354
+    },
+    {
+      "video_id": "set03/video_0010",
+      "ped_id": "3_10_669",
+      "label": 0,
+      "dp": 6663,
+      "first_frame": 6575,
+      "last_frame": 6660,
+      "face_visibility_score": 1.0,
+      "median_native_height": 347.9599609375,
+      "eligible_windows": 145,
+      "quality_score": 134.79599609375
+    }
+  ]
+}

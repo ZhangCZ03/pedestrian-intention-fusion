@@ -1,0 +1,205 @@
+{
+  "source_zip": "/home/ubuntu/pie_fusion_work/src/inputs/pose_pickles.zip",
+  "source_sha256": "2be3f0a6385ff5501f7ebe2d55e6f6ac508901248d0b00951f66bd047c5a07c1",
+  "external_sources": {
+    "head": {
+      "path": "/home/ubuntu/pie_fusion_work/output/features/head_features.csv",
+      "sha256": "1295c4c424acf66a52fb590d34bacbf8680f16ae87e91aa8325473689dc66af2",
+      "provenance": "Independent PIE application of frozen JAAD-trained Enzo student"
+    },
+    "scene": {
+      "path": "/home/ubuntu/pie_fusion_work/output/features/scene_features.csv",
+      "sha256": "807f88b219bd4372f8fdfd033d7c4613cb00a6b3f829ba7169cb285cf453759f",
+      "provenance": "Independent frozen visual segmentation and relative depth; no manual scene labels"
+    }
+  },
+  "protocol": {
+    "training": "rolling windows strictly before dp",
+    "window_samples": 10,
+    "sample_stride_frames": 5,
+    "fps_assumption": 30,
+    "timing_source": "/home/ubuntu/pie_fusion_work/output/features/video_index.json",
+    "uses_per_video_fps": true,
+    "fixed_horizon": "one window per track, ending no later than dp-horizon*fps; tolerance < stride",
+    "missing_frames": "exact sampled frames required; no interpolation across gaps",
+    "labels": "0=Stay, 1=Cross, -1 excluded (per local project report)",
+    "missing_dp": "dp<0 excluded from early prediction; no synthetic event anchors",
+    "split": "original train/val/test, disjoint videos verified"
+  },
+  "available_groups": [
+    "box",
+    "body",
+    "head",
+    "scene"
+  ],
+  "missing_groups": [],
+  "external_coverage": {
+    "head": {
+      "train": {
+        "available_rows": 37252,
+        "total_rows": 72104
+      },
+      "val": {
+        "available_rows": 7330,
+        "total_rows": 17019
+      },
+      "test": {
+        "available_rows": 32797,
+        "total_rows": 58708
+      }
+    },
+    "scene": {
+      "train": {
+        "available_rows": 53639,
+        "total_rows": 72104
+      },
+      "val": {
+        "available_rows": 11985,
+        "total_rows": 17019
+      },
+      "test": {
+        "available_rows": 50530,
+        "total_rows": 58708
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "rows": 72104,
+      "videos": 23,
+      "tracks": 880,
+      "unknown_label_rows": 18451,
+      "missing_dp_rows": 0,
+      "body_missing_rows": 15661,
+      "duplicate_keys": 0,
+      "rolling_early": {
+        "windows": 31851,
+        "tracks": 571,
+        "stay_windows": 18392,
+        "cross_windows": 13459,
+        "stay_tracks": 346,
+        "cross_tracks": 225
+      },
+      "fixed_horizons": {
+        "1": {
+          "windows": 516,
+          "tracks": 516,
+          "stay_windows": 331,
+          "cross_windows": 185,
+          "stay_tracks": 331,
+          "cross_tracks": 185
+        },
+        "2": {
+          "windows": 472,
+          "tracks": 472,
+          "stay_windows": 305,
+          "cross_windows": 167,
+          "stay_tracks": 305,
+          "cross_tracks": 167
+        },
+        "3": {
+          "windows": 416,
+          "tracks": 416,
+          "stay_windows": 260,
+          "cross_windows": 156,
+          "stay_tracks": 260,
+          "cross_tracks": 156
+        }
+      }
+    },
+    "val": {
+      "rows": 17019,
+      "videos": 11,
+      "tracks": 243,
+      "unknown_label_rows": 4703,
+      "missing_dp_rows": 0,
+      "body_missing_rows": 5586,
+      "duplicate_keys": 0,
+      "rolling_early": {
+        "windows": 7425,
+        "tracks": 175,
+        "stay_windows": 5513,
+        "cross_windows": 1912,
+        "stay_tracks": 123,
+        "cross_tracks": 52
+      },
+      "fixed_horizons": {
+        "1": {
+          "windows": 146,
+          "tracks": 146,
+          "stay_windows": 113,
+          "cross_windows": 33,
+          "stay_tracks": 113,
+          "cross_tracks": 33
+        },
+        "2": {
+          "windows": 128,
+          "tracks": 128,
+          "stay_windows": 101,
+          "cross_windows": 27,
+          "stay_tracks": 101,
+          "cross_tracks": 27
+        },
+        "3": {
+          "windows": 108,
+          "tracks": 108,
+          "stay_windows": 84,
+          "cross_windows": 24,
+          "stay_tracks": 84,
+          "cross_tracks": 24
+        }
+      }
+    },
+    "test": {
+      "rows": 58708,
+      "videos": 19,
+      "tracks": 719,
+      "unknown_label_rows": 8178,
+      "missing_dp_rows": 0,
+      "body_missing_rows": 14993,
+      "duplicate_keys": 0,
+      "rolling_early": {
+        "windows": 32258,
+        "tracks": 557,
+        "stay_windows": 15700,
+        "cross_windows": 16558,
+        "stay_tracks": 361,
+        "cross_tracks": 196
+      },
+      "fixed_horizons": {
+        "1": {
+          "windows": 493,
+          "tracks": 493,
+          "stay_windows": 330,
+          "cross_windows": 163,
+          "stay_tracks": 330,
+          "cross_tracks": 163
+        },
+        "2": {
+          "windows": 436,
+          "tracks": 436,
+          "stay_windows": 293,
+          "cross_windows": 143,
+          "stay_tracks": 293,
+          "cross_tracks": 143
+        },
+        "3": {
+          "windows": 388,
+          "tracks": 388,
+          "stay_windows": 261,
+          "cross_windows": 127,
+          "stay_tracks": 261,
+          "cross_tracks": 127
+        }
+      }
+    }
+  },
+  "dataset": "PIE",
+  "limitations": [
+    "Fusion over the supplied pose keys and configured external cues.",
+    "Original supplied held-out splits, not grouped cross-validation or a paper reproduction.",
+    "Inspect class balance and uncertainty before interpreting performance.",
+    "Frame numbering must be verified against the external feature producers before joining.",
+    "A missing head/scene file is not replaced by fabricated features."
+  ]
+}

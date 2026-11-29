@@ -1,0 +1,7 @@
+{
+  "workers": 2,
+  "launcher_sha256": "330a0050d02190207554d147a268b592388e71ac76ee8af35ca5fe9dfbdb9375",
+  "per_video_extractor_unchanged": true,
+  "elapsed_seconds_parallel_launcher": 2825.4375028430004,
+  "pandas_compatibility": "future.infer_string=False; numerical preprocessing unchanged"
+}

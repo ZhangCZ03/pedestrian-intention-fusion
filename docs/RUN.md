@@ -138,3 +138,30 @@ python manage.py expand --output artifacts/expanded-reproduction
 The first command records coverage and hashes before training. The second trains five input controls with three seeds and five-sample pre-decision windows, runs frozen original-model all-frame diagnostics, checks original-score agreement, verifies new checkpoints, and writes the report. It uses the original split and does not retune against test results.
 
 This is a window-length/coverage sensitivity study, not a claim that the same ten-sample predictor was simply evaluated on more early tracks. See [the expanded report](EXPANDED_EVALUATION.md) for the observed limitations.
+
+## Recover the complete PIE Fusion experiment
+
+The separate [PIE Fusion Release](https://github.com/ZhangCZ03/pedestrian-intention-fusion/releases/tag/pie-fusion-2026-11-29) contains `PIE_fusion_results.zip`, with 437 checksummed members. This is different from the earlier body-pose-only `PIE_pose_results.zip`.
+
+```powershell
+python manage.py download --kind pie-fusion
+python manage.py verify-pie
+```
+
+For a manual download:
+
+```powershell
+python manage.py restore --archive downloads/PIE_fusion_results.zip
+```
+
+Files restore to `artifacts/pie-fusion/`. The standalone `manage_pie.py` there supports inspection, integrity checks, replay, and retraining:
+
+```powershell
+python artifacts/pie-fusion/manage_pie.py verify
+python artifacts/pie-fusion/manage_pie.py train --output artifacts/retrained-pie --device cuda:0
+python artifacts/pie-fusion/manage_pie.py demo --clip 1 --videos "D:\Datasets\PIE_clips" --output replay.mp4
+```
+
+Integrity checks require only Python 3.11+. Model execution requires the saved dependencies. CUDA training was performed on an L40S; checkpoints are stored as portable CPU tensors. Source videos are required to render new replays, while saved MP4s and cached-feature training need none. Never overwrite a saved experiment with a new training run.
+
+The archive's original publication flags describe its local creation state. It remains byte-identical to the locally verified result; later upload status is tracked in `results/pie/publication.json`.

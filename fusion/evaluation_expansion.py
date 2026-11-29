@@ -106,7 +106,7 @@ def summarize(tables, thresholds, baseline, draws=3000):
     return pd.DataFrame(rows), bootstrap
 
 
-def checkpoint_predictions(run, variant, table, windows):
+def checkpoint_predictions(run, variant, table, windows, device='cpu'):
     run = Path(run)
     result = json.loads((run / 'results.json').read_text())['variants'][variant]
     schema = json.loads((run / 'feature_schema.json').read_text())
@@ -124,7 +124,7 @@ def checkpoint_predictions(run, variant, table, windows):
                          {g: arrays[g + '_present'] for g in groups}, {g: schema[g] for g in groups})
         scalers = {g: {key: value.numpy() for key, value in state['scalers'][g].items()} for g in groups}
         tensors = tensors_for_windows(data, normalize(data, scalers), windows, groups)
-        model = FusionTransformer(state['dimensions'], state['length']).eval()
+        model = FusionTransformer(state['dimensions'], state['length']).eval().to(device)
         model.load_state_dict(state['state_dict'], strict=True)
         probabilities.append(predict(model, tensors))
     return np.mean(probabilities, axis=0), result['ensemble']['validation']['threshold_selected_on_validation']

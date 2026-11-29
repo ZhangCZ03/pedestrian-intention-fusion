@@ -35,6 +35,19 @@
       "verified": true,
       "original_experiment_replaced": false,
       "all_frame_is_diagnostic": true
+    },
+    {
+      "kind": "pie-fusion",
+      "name": "PIE_fusion_results.zip",
+      "bytes": 173029898,
+      "sha256": "8a1844b1696d4834d4883172652c4bf0aafe226221607f8ec6e3e20e98ebffe0",
+      "destination": "pie-fusion",
+      "release_tag": "pie-fusion-2026-11-29",
+      "language": "English",
+      "manifest": "MANIFEST.json",
+      "member_checksums": 437,
+      "verified": true,
+      "original_jaad_experiments_replaced": false
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "verified": true,
+  "full_fusion_test_windows_recomputed_on_local_cpu": 32258,
+  "maximum_probability_error": 9.125713142393854e-05,
+  "all_four_mp4s_decoded": [
+    {
+      "file": "01_cross_3_15_829.mp4",
+      "frames": 146,
+      "fps": 30.0
+    },
+    {
+      "file": "02_stay_3_19_994.mp4",
+      "frames": 86,
+      "fps": 30.0
+    },
+    {
+      "file": "03_cross_3_13_813.mp4",
+      "frames": 151,
+      "fps": 30.0
+    },
+    {
+      "file": "04_stay_3_10_669.mp4",
+      "frames": 86,
+      "fps": 30.0
+    }
+  ],
+  "github_updated": false,
+  "manifest_files_verified": 437,
+  "archive_sha256": "8a1844b1696d4834d4883172652c4bf0aafe226221607f8ec6e3e20e98ebffe0",
+  "presentation_changes_only": [
+    "PIE_fusion_overview.mp4",
+    "README.md",
+    "REPRODUCE.txt",
+    "demo_concat.txt",
+    "demo_overview.json",
+    "report/RESULTS.md",
+    "report/fusion_comparison.png",
+    "report/fusion_comparison.svg",
+    "source/fusion/pie_pipeline.py"
+  ],
+  "overview_decoded_frames": 469,
+  "overview_fps": 30.0,
+  "all_input_and_checkpoint_hashes_unchanged": true
+}

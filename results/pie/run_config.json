@@ -1,0 +1,26 @@
+{
+  "input": "/home/ubuntu/pie_fusion_work/src/inputs/pose_pickles.zip",
+  "output": "/home/ubuntu/pie_fusion_work/output/training",
+  "head": "/home/ubuntu/pie_fusion_work/output/features/head_features.csv",
+  "head_features": "h_yaw_n,h_pitch_n,h_roll_n,h_look,h_dyaw,h_ok",
+  "head_provenance": "Independent PIE application of frozen JAAD-trained Enzo student",
+  "scene": "/home/ubuntu/pie_fusion_work/output/features/scene_features.csv",
+  "scene_features": "road_fraction,sidewalk_fraction,signed_road_distance_h,road_visible,relative_nearness,relative_depth_spread",
+  "scene_provenance": "Independent frozen visual segmentation and relative depth; no manual scene labels",
+  "video_index": "/home/ubuntu/pie_fusion_work/output/features/video_index.json",
+  "prepare_only": false,
+  "epochs": 40,
+  "patience": 6,
+  "batch_size": 128,
+  "length": 10,
+  "stride": 5,
+  "fps": 30,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "threads": 2,
+  "device": "cuda:0",
+  "dataset": "PIE"
+}

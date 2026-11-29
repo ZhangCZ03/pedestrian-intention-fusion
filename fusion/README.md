@@ -22,9 +22,9 @@ Start with the root [README](../README.md), [model explanation](../docs/MODEL.md
 | `expansion_pipeline.py` | Reproduce the fixed five-sample expansion while preserving the original split and artifacts |
 | `package_expansion.py` | Archive the separate expanded experiment with member checksums and English-only publication checks |
 
-`pie_dataset.py`, `pie_pose.py`, `pie_fetch.py`, and `verify_pie.py` preserve the completed PIE body-pose implementation. JAAD also reuses their video-reading, JSON, and skeleton utilities. Their presence does not imply completed PIE Fusion.
+`pie_dataset.py`, `pie_pose.py`, `pie_fetch.py`, and `verify_pie.py` preserve the completed PIE body-pose implementation. JAAD also reuses their video-reading, JSON, and skeleton utilities. The completed PIE workflow adds `pie_features.py`, `pie_parallel.py`, and `pie_pipeline.py`; see [PIE results](../docs/PIE_FUSION.md).
 
-Only human-readable report output in `run.py` and `report_jaad.py` was adapted to English for publication. Training, scoring, and bootstrap calculations remain unchanged. Historical packaging scripts are retained in the local archive, rather than published here with workspace-specific assumptions.
+The shared runtime now supports a selected CPU/CUDA device and PIE replay paths while retaining the original JAAD defaults. Saved JAAD features, checkpoints, and scores are unchanged; this update also adds the separate PIE workflow. Historical packaging scripts are retained in the local archive, rather than published here with workspace-specific assumptions.
 
 Run existing checks after installing root dependencies:
 

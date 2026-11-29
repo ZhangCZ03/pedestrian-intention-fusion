@@ -53,11 +53,12 @@ def tensors_for_windows(data, normalized, windows, groups):
 @torch.no_grad()
 def predict(model, tensors, batch_size=256):
     model.eval()
+    device = next(model.parameters()).device
     features, present, labels = tensors
     predictions = []
     for start in range(0, len(labels), batch_size):
         end = start + batch_size
-        x = {g: a[start:end] for g, a in features.items()}
-        m = {g: a[start:end] for g, a in present.items()}
+        x = {g: a[start:end].to(device) for g, a in features.items()}
+        m = {g: a[start:end].to(device) for g, a in present.items()}
         predictions.append(torch.sigmoid(model(x, m)).cpu().numpy())
     return np.concatenate(predictions) if predictions else np.empty(0, np.float32)

@@ -57,13 +57,14 @@ def train_one(train, validation, dimensions, args, seed, checkpoint, scalers):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    model = FusionTransformer(dimensions, args.length)
+    device = torch.device(getattr(args, 'device', 'cpu'))
+    model = FusionTransformer(dimensions, args.length).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.0001)
     x, present, labels = train
     if len(torch.unique(labels)) != 2 or len(torch.unique(validation[2])) != 2:
         raise ValueError("Training and validation must both contain Stay and Cross examples")
     positive_weight = (labels == 0).sum().float() / (labels == 1).sum().float()
-    loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=positive_weight)
+    loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=positive_weight.to(device))
     best_auc, stale, best_state, history = -1, 0, None, []
     for epoch in range(1, args.epochs + 1):
         model.train()
@@ -71,9 +72,9 @@ def train_one(train, validation, dimensions, args, seed, checkpoint, scalers):
         losses = []
         for indices in order.split(args.batch_size):
             optimizer.zero_grad(set_to_none=True)
-            logits = model({g: v[indices] for g, v in x.items()},
-                           {g: v[indices] for g, v in present.items()})
-            loss = loss_fn(logits, labels[indices])
+            logits = model({g: v[indices].to(device) for g, v in x.items()},
+                           {g: v[indices].to(device) for g, v in present.items()})
+            loss = loss_fn(logits, labels[indices].to(device))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
@@ -90,7 +91,7 @@ def train_one(train, validation, dimensions, args, seed, checkpoint, scalers):
         if stale >= args.patience:
             break
     model.load_state_dict(best_state)
-    torch.save({"state_dict": best_state, "dimensions": dimensions, "length": args.length,
+    torch.save({"state_dict": {k: v.detach().cpu() for k, v in best_state.items()}, "dimensions": dimensions, "length": args.length,
                 "seed": seed, "scalers": {g: {k: torch.from_numpy(v) for k, v in s.items()}
                                            for g, s in scalers.items() if g in dimensions}}, checkpoint)
     return model, history
@@ -141,9 +142,10 @@ def prepare(args, out):
              "available_groups": list(data["train"].features),
              "missing_groups": [g for g in ["head", "scene"] if getattr(args, g) is None],
              "external_coverage": external_coverage, "splits": {},
-             "limitations": ["JAAD-only fusion over the supplied pose keys and configured external cues; no PIE evaluation.",
+             "dataset": getattr(args, "dataset", "JAAD"),
+             "limitations": ["Fusion over the supplied pose keys and configured external cues.",
                              "Original supplied held-out splits, not grouped cross-validation or a paper reproduction.",
-                             "Few Stay pedestrians survive the strict early-prediction filter; results are preliminary.",
+                             "Inspect class balance and uncertainty before interpreting performance.",
                              "Frame numbering must be verified against the external feature producers before joining.",
                              "A missing head/scene file is not replaced by fabricated features."]}
     frame_index = []
@@ -194,6 +196,8 @@ def main(argv=None):
     parser.add_argument("--fps", type=float, default=30)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--device", default="cpu", help="Training device; defaults to the original CPU behavior")
+    parser.add_argument("--dataset", choices=["JAAD", "PIE"], default="JAAD")
     args = parser.parse_args(argv)
     if min(args.length, args.stride, args.fps, args.epochs, args.patience, args.batch_size, args.threads) <= 0:
         parser.error("Window, training and timing settings must be positive")
@@ -209,7 +213,7 @@ def main(argv=None):
     import sklearn
     write_json(out / "environment.json", {"torch": torch.__version__, "numpy": np.__version__,
                                           "pandas": pd.__version__, "scikit_learn": sklearn.__version__,
-                                          "device": "cpu"})
+                                          "device": args.device})
     torch.set_num_threads(args.threads)
     data, windows, fixed, audit = prepare(args, out)
     print("Prepared all supplied splits:", {s: len(d.table) for s, d in data.items()}, flush=True)
@@ -284,7 +288,7 @@ def main(argv=None):
               f"Eligible Stay tracks: test={audit['splits']['test']['rolling_early']['stay_tracks']}, validation={audit['splits']['val']['rolling_early']['stay_tracks']}.",
               "Fixed lead-time evaluation selects one window at 1/2/3 seconds; AUC is undefined for a single class.",
               "Missing modalities: " + (", ".join(audit["missing_groups"]) or "none"),
-              "This run uses JAAD. Feature provenance is recorded in data_audit.json.",
+              f"This run uses {args.dataset}. Feature provenance is recorded in data_audit.json.",
               "The scene provenance identifies visual predictions versus manual annotations; no teammate reproduction is implied.",
               "Use a fresh output directory for every subsequent experiment."]
     (out / "RESULTS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

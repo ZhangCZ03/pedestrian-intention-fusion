@@ -1,0 +1,65 @@
+{
+  "dataset": "PIE",
+  "protocol_version": "2026-11-29",
+  "github_updates_authorized": false,
+  "primary_anchor": "crossing_point",
+  "anchor_values": "Original annotation fields; no invented anchors",
+  "window_length": 10,
+  "stride": 5,
+  "decision_rule": "end_frame strictly less than dp",
+  "original_official_split_retained": true,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "patience": 6,
+  "batch_size": 128,
+  "lr": 0.001,
+  "modality_dropout": 0.15,
+  "variants": [
+    "box_only",
+    "box_body",
+    "box_head",
+    "box_scene",
+    "full_fusion"
+  ],
+  "upstream_head": "Frozen JAAD-trained Enzo student, independently applied to our PIE body-derived head regions; no PIE head fine-tuning",
+  "spatial": "Same frozen SegFormer and relative-depth models as JAAD; no annotated scene labels",
+  "body": "Our previously extracted official-box PIE body pose",
+  "irrelevant_rows": "Retained by key; unused head/scene groups masked for label -1",
+  "coverage": {
+    "train": {
+      "windows": 31851,
+      "tracks": 571,
+      "stay_windows": 18392,
+      "cross_windows": 13459,
+      "stay_tracks": 346,
+      "cross_tracks": 225
+    },
+    "val": {
+      "windows": 7425,
+      "tracks": 175,
+      "stay_windows": 5513,
+      "cross_windows": 1912,
+      "stay_tracks": 123,
+      "cross_tracks": 52
+    },
+    "test": {
+      "windows": 32258,
+      "tracks": 557,
+      "stay_windows": 15700,
+      "cross_windows": 16558,
+      "stay_tracks": 361,
+      "cross_tracks": 196
+    }
+  },
+  "input_sha256": {
+    "pose_pickles.zip": "2be3f0a6385ff5501f7ebe2d55e6f6ac508901248d0b00951f66bd047c5a07c1",
+    "head_student_stage2.pt": "f8f735a731fb21d2b113cee23ef8708517c97cd6b37668e8bbf1e8095606e249",
+    "manifest.json": "6470b727ad581b8628df87495aaa87bd9059aad9a5054cd8d2a0bd4f5f0f338f"
+  },
+  "demo_jobs_selected_before_fusion_predictions": true,
+  "all_results_and_false_predictions_retained": true
+}

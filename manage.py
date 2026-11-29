@@ -42,6 +42,17 @@ def bounded(root, name):
 
 
 def verify_members(folder):
+    json_manifest = folder / 'MANIFEST.json'
+    if json_manifest.is_file():
+        entries = json.loads(json_manifest.read_text(encoding='utf-8'))['files']
+        if not entries:
+            raise ValueError('Empty checksum manifest')
+        for name, entry in entries.items():
+            path = bounded(folder, name)
+            if (not path.is_file() or path.stat().st_size != entry['bytes']
+                    or sha256(path) != entry['sha256']):
+                raise ValueError(f'Restored file checksum failed: {name}')
+        return len(entries)
     manifest = folder / 'SHA256SUMS.txt'
     if not manifest.is_file():
         raise ValueError('The restored archive has no SHA256SUMS.txt')
@@ -69,10 +80,11 @@ def restore(archive):
         raise ValueError('Archive size differs from the saved version')
     ARTIFACTS.mkdir(exist_ok=True)
     destination = bounded(ARTIFACTS, item['destination'])
+    manifest_name = item.get('manifest', 'SHA256SUMS.txt')
     if destination.exists():
         with zipfile.ZipFile(archive) as source:
-            expected_manifest = source.read('SHA256SUMS.txt')
-        existing_manifest = destination / 'SHA256SUMS.txt'
+            expected_manifest = source.read(manifest_name)
+        existing_manifest = bounded(destination, manifest_name)
         if not existing_manifest.is_file() or existing_manifest.read_bytes() != expected_manifest:
             raise ValueError('The existing restored directory is from a different archive. Move it aside before restoring this version.')
         count = verify_members(destination)
@@ -175,13 +187,21 @@ def train(args):
 
 
 def info():
-    print('JAAD Fusion archive | 2026-11-29')
+    print('JAAD and PIE Fusion archive | 2026-11-29')
     print('Read README.md; videos are in demos/; English guides are in docs/.')
     for item in assets():
         directory = ARTIFACTS / item['destination']
         print(f"{item['kind']}: {'restored' if directory.is_dir() else 'not restored'} | {item['name']}")
     print('JAAD: runnable prototype; team evaluation alignment is still pending.')
-    print('PIE: body-pose extraction complete; PIE Fusion is not complete.')
+    print('PIE: Fusion complete; 557 test people. Pedestrian AUC: full 0.828, box only 0.903.')
+    print('The current PIE full-fusion model underperforms its controlled box-only baseline on pedestrian AUC.')
+
+
+def verify_pie():
+    base = ARTIFACTS / 'pie-fusion'
+    if not (base / 'MANIFEST.json').is_file():
+        raise ValueError('Restore PIE_fusion_results.zip first; see docs/PIE_FUSION.md.')
+    print(f'Verified {verify_members(base)} PIE archive member checksums.')
 
 
 def expand(args):
@@ -200,8 +220,9 @@ def main():
     restore_parser = sub.add_parser('restore', help='Verify and restore one saved result ZIP')
     restore_parser.add_argument('--archive', type=Path, required=True)
     download_parser = sub.add_parser('download', help='Download private Release assets using your GitHub login, then restore')
-    download_parser.add_argument('--kind', choices=['jaad', 'pie', 'expanded', 'all'], default='jaad')
+    download_parser.add_argument('--kind', choices=['jaad', 'pie', 'pie-fusion', 'expanded', 'all'], default='jaad')
     sub.add_parser('verify', help='Check JAAD feature integrity and reproduce all saved test predictions')
+    sub.add_parser('verify-pie', help='Check every restored PIE Fusion file against its recorded hash')
     demo_parser = sub.add_parser('demo', help='Open the saved Fusion models on a prepared example')
     demo_parser.add_argument('--video', default='0085')
     demo_parser.add_argument('--person')
@@ -223,6 +244,8 @@ def main():
             download(args.kind)
         elif args.command == 'verify':
             verify()
+        elif args.command == 'verify-pie':
+            verify_pie()
         elif args.command == 'demo':
             demo(args)
         elif args.command == 'train':

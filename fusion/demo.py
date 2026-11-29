@@ -82,9 +82,9 @@ class DemoModel:
         return result
 
 
-def draw(image, row, cues, probability, threshold, frame, dp, fps, person, history, maps=None, input_frame=None):
+def draw(image, row, cues, probability, threshold, frame, dp, fps, person, history, maps=None, input_frame=None, dataset='JAAD'):
     canvas = np.full((940, 1280, 3), (24, 22, 20), np.uint8)
-    cv2.putText(canvas, "JAAD Fusion Transformer: body + head + spatial context", (15, 28), 0, .72, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(canvas, f"{dataset} Fusion Transformer: body + head + spatial context", (15, 28), 0, .72, (255, 255, 255), 1, cv2.LINE_AA)
     picture = cv2.resize(image, (960, 540))
     if row is not None:
         factor = np.array([960 / 640, 540 / 640])
@@ -199,11 +199,15 @@ def render(args):
         raise ValueError("Select a pedestrian in the original held-out test split")
     rows = {int(row.frame): row for row in track.itertuples()}
     display_track = DisplayTrack(track)
-    video = Path(args.videos) / f"video_{args.video}.mp4"
+    video = Path(args.videos) / (f"{args.video}.mp4" if args.dataset == 'PIE' else f"video_{args.video}.mp4")
     capture = cv2.VideoCapture(str(video));fps = capture.get(cv2.CAP_PROP_FPS);capture.release()
     if not fps:
         raise ValueError("Source video cannot be opened")
     first, last, dp = int(track.frame.min()), int(track.frame.max()), int(track.dp.iloc[0])
+    sample_origin = first
+    if args.start_frame is not None:first = max(first, args.start_frame)
+    if args.end_frame is not None:last = min(last, args.end_frame)
+    if first > last:raise ValueError('The requested replay range does not overlap this track')
     cached = None
     if args.maps:
         path = Path(args.maps) / f"{args.video}.npz"
@@ -226,7 +230,7 @@ def render(args):
     try:
         for frame, image in read_selected_frames(video, list(range(first, last + 1))):
             frame_started = time.perf_counter()
-            if (frame - first) % engine.stride == 0:
+            if (frame - sample_origin) % engine.stride == 0:
                 row = rows.get(frame)
                 probability = engine.predict(args.video, args.person, frame) if row is not None else None
                 current_cues = engine.current_features(args.video, args.person, frame)
@@ -242,8 +246,8 @@ def render(args):
             maps = cached.at(frame) if cached is not None else None
             (spatial_map_frames if maps is not None else spatial_missing_frames).append(frame)
             display_row = display_track.at(frame)
-            input_frame = frame - (frame - first) % engine.stride
-            canvas = draw(image, display_row, current_cues, probability, engine.threshold, frame, dp, fps, args.person, history, maps, input_frame=input_frame)
+            input_frame = frame - (frame - sample_origin) % engine.stride
+            canvas = draw(image, display_row, current_cues, probability, engine.threshold, frame, dp, fps, args.person, history, maps, input_frame=input_frame, dataset=args.dataset)
             if writer:
                 writer.write(canvas.tobytes())
             if frame == first:
@@ -294,6 +298,9 @@ def main():
     parser.add_argument("--variant", default="full_fusion")
     parser.add_argument("--video")
     parser.add_argument("--person")
+    parser.add_argument('--dataset', choices=['JAAD','PIE'], default='JAAD')
+    parser.add_argument('--start-frame', type=int)
+    parser.add_argument('--end-frame', type=int)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--slowdown", type=float, default=1.)
     parser.add_argument("--show", action="store_true")

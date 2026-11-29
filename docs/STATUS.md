@@ -22,13 +22,21 @@ Snapshot: November 29, 2026.
 - Saved crossing-point and critical-point metadata variants, along with original event fields.
 - Verified saved archives, IDs, coordinates, schema, and missing-data states.
 
+- Extracted independent head/spatial features while retaining all 147,831 source keys.
+- Trained all five input comparisons with three seeds: 15 PIE checkpoints.
+- Evaluated 32,258 strict pre-decision windows from 557 held-out people.
+- Recomputed all checkpoint scores on GPU/CPU; checked 159 real head crops and local CPU portability.
+- Exported four 30-FPS demonstrations and a combined overview with all prediction errors retained.
+- Saved the negative pedestrian-AUC comparison against box only, plus the small window balanced-accuracy increase.
+- Published a separate complete PIE experiment archive; original JAAD artifacts remain unchanged.
+
 ## Remaining work
 
 1. Align the team's final protocol: data and splits, box source, window duration, decision boundary, metric unit, and seed aggregation.
-2. Build a genuinely larger ten-sample early benchmark. The five-sample follow-up improves coverage to 41 people, but changes observation length and still has only nine Stay cases. Any resplitting must also protect upstream head-model isolation.
+2. Build a genuinely larger ten-sample JAAD early benchmark. The five-sample follow-up improves coverage to 41 people, but changes observation length and still has only nine Stay cases. Any resplitting must also protect upstream head-model isolation.
 3. Investigate the weak frozen all-frame diagnostic. A separately trained all-frame benchmark has not been run; all-frame results must remain distinct from early prediction.
 4. Finish the group report and final presentation, retaining the small-sample limitations.
-5. Complete PIE Fusion: full multimodal alignment, training, and evaluation have not been done.
+5. Investigate the PIE Fusion AUC decrease using training/validation analyses or newly held-out data, without tuning to the published test scores.
 
 More demos can be rendered from eligible tracks without retraining Fusion, but require the corresponding exact-frame spatial replay maps.
 

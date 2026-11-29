@@ -1,0 +1,158 @@
+{
+  "done": true,
+  "dataset": "PIE",
+  "rows": 147831,
+  "videos": 53,
+  "head_available": 77379,
+  "scene_available": 116154,
+  "unique_visual_frames": 44765,
+  "elapsed_seconds": 1.537948443001369,
+  "configuration": {
+    "dataset": "PIE",
+    "pose_sha256": "2be3f0a6385ff5501f7ebe2d55e6f6ac508901248d0b00951f66bd047c5a07c1",
+    "head_checkpoint_sha256": "f8f735a731fb21d2b113cee23ef8708517c97cd6b37668e8bbf1e8095606e249",
+    "head_training_dataset": "JAAD only; no PIE fine-tuning",
+    "head_architecture_source_sha256": "1b7e42a9fbe0914db528be70b7cf8af069384eb3fe31d38f6d7eb5fe3ee37480",
+    "head_rotation_source_sha256": "2c2f15e83d83d077e4b51379a4a9152e64f346994762494347f22e01d36dc620",
+    "head_geometry_source_sha256": "e2b5961d172669e71f660283cafc2edb7d53ba2b6db9fe6d7852992aedf70a29",
+    "extractor_sha256": "cb19b002778ce8fc19b1301e89ff2da3e73836f2cefa81e1112d05c92e21447d",
+    "scene_source_sha256": "8e1d83537a1d64ae5ae7dbc6dae125154a5c1ceecb3248b9bbee76c0804ddf44",
+    "scene_models": {
+      "segformer-b0-cityscapes": {
+        "repository": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+        "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+        "files": [
+          {
+            "name": "config.json",
+            "bytes": 1680,
+            "sha256": "649ba4afbaa11ee730b14ad5e31bd50f2e2d5be661a291e31a91512510dba8d9"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "bytes": 272,
+            "sha256": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7"
+          },
+          {
+            "name": "pytorch_model.bin",
+            "bytes": 14957601,
+            "sha256": "027ed78d8ff9c535df5a66361c92b9673cca3cb923cbeb8c5802385b6b93194c"
+          }
+        ],
+        "model_type": "segformer",
+        "depth_estimation_type": null,
+        "id2label": {
+          "0": "road",
+          "1": "sidewalk",
+          "2": "building",
+          "3": "wall",
+          "4": "fence",
+          "5": "pole",
+          "6": "traffic light",
+          "7": "traffic sign",
+          "8": "vegetation",
+          "9": "terrain",
+          "10": "sky",
+          "11": "person",
+          "12": "rider",
+          "13": "car",
+          "14": "truck",
+          "15": "bus",
+          "16": "train",
+          "17": "motorcycle",
+          "18": "bicycle"
+        }
+      },
+      "depth-anything-v2-small": {
+        "repository": "depth-anything/Depth-Anything-V2-Small-hf",
+        "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+        "files": [
+          {
+            "name": "config.json",
+            "bytes": 950,
+            "sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "bytes": 775,
+            "sha256": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84"
+          },
+          {
+            "name": "model.safetensors",
+            "bytes": 99173660,
+            "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+          }
+        ],
+        "model_type": "depth_anything",
+        "depth_estimation_type": null,
+        "id2label": null
+      }
+    },
+    "head_input": "64x64 RGB; native-frame CLAHE, face-keypoint square with 1.3 context",
+    "minimum_head_pixels": 4.0,
+    "minimum_keypoint_confidence": 0.3,
+    "head_inference": "FP32 frozen eval",
+    "scene_inference": "FP16 autocast on CUDA; otherwise FP32",
+    "feature_grid": [
+      360,
+      640
+    ],
+    "depth_units": "relative dimensionless inverse depth, not metres",
+    "irrelevant_policy": "Keep every source row; skip visual inference for label -1 and mask head/scene",
+    "row_count": 147831,
+    "demo_jobs": [
+      {
+        "video_id": "set03/video_0015",
+        "ped_id": "3_15_829",
+        "label": 1,
+        "dp": 3223,
+        "first_frame": 3135,
+        "last_frame": 3280,
+        "face_visibility_score": 1.0,
+        "median_native_height": 484.7600402832031,
+        "eligible_windows": 165,
+        "quality_score": 145.0
+      },
+      {
+        "video_id": "set03/video_0019",
+        "ped_id": "3_19_994",
+        "label": 0,
+        "dp": 8016,
+        "first_frame": 7930,
+        "last_frame": 8015,
+        "face_visibility_score": 0.9722222222222222,
+        "median_native_height": 438.4649658203125,
+        "eligible_windows": 120,
+        "quality_score": 141.06871880425348
+      },
+      {
+        "video_id": "set03/video_0013",
+        "ped_id": "3_13_813",
+        "label": 1,
+        "dp": 18500,
+        "first_frame": 18410,
+        "last_frame": 18560,
+        "face_visibility_score": 0.9838709677419355,
+        "median_native_height": 469.6100158691406,
+        "eligible_windows": 100,
+        "quality_score": 143.38709677419354
+      },
+      {
+        "video_id": "set03/video_0010",
+        "ped_id": "3_10_669",
+        "label": 0,
+        "dp": 6663,
+        "first_frame": 6575,
+        "last_frame": 6660,
+        "face_visibility_score": 1.0,
+        "median_native_height": 347.9599609375,
+        "eligible_windows": 145,
+        "quality_score": 134.79599609375
+      }
+    ]
+  },
+  "head_csv_sha256": "1295c4c424acf66a52fb590d34bacbf8680f16ae87e91aa8325473689dc66af2",
+  "scene_csv_sha256": "807f88b219bd4372f8fdfd033d7c4613cb00a6b3f829ba7169cb285cf453759f",
+  "all_source_keys_preserved": true,
+  "source_video_count": 53,
+  "elapsed_seconds_scope": "Final validation and concatenation only; see execution.json for the parallel extraction launcher wall time, which resumed completed video checkpoints."
+}

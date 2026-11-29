@@ -1,6 +1,6 @@
 # Saved PIE body-pose data
 
-This is a completed body-pose input branch, not a completed PIE Fusion model.
+This page describes the original body-pose-only archive. The later complete [PIE Fusion experiment](PIE_FUSION.md) has its own model/features archive and demonstrations.
 
 | Item | Count |
 |---|---:|
@@ -24,7 +24,7 @@ Each contains `pose_train.pkl`, `pose_val.pkl`, and `pose_test.pkl`. Fields incl
 
 Train uses set01/set02/set04, validation set05/set06, and test set03, with 880, 243, and 719 pedestrians respectively.
 
-Extraction uses frozen YOLO26x-pose and official PIE boxes. This box source differs from the JAAD prototype, so future PIE controls must use a consistent source within the comparison.
+Extraction uses frozen YOLO26x-pose and official PIE boxes. This box source differs from the JAAD prototype, and the completed PIE control comparisons all use this same official-box source.
 
 ## Recovery
 

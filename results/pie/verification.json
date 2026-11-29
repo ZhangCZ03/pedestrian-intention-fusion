@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "source_rows": 147831,
+  "original_keys_preserved": true,
+  "strict_predecision_windows": 32258,
+  "all_five_variants_same_endpoints": true,
+  "all_15_checkpoints_reloaded_on_gpu_and_cpu": true,
+  "maximum_same_device_fusion_probability_error": {
+    "box_only": 2.979431157346113e-08,
+    "box_body": 2.9799652079276484e-08,
+    "box_head": 2.9799652079276484e-08,
+    "box_scene": 2.980117796980153e-08,
+    "full_fusion": 2.9796600298226394e-08
+  },
+  "maximum_cpu_gpu_fusion_probability_error": {
+    "box_only": 6.22868537902832e-05,
+    "box_body": 8.869171142578125e-05,
+    "box_head": 8.195638656616211e-05,
+    "box_scene": 1.8864870071411133e-05,
+    "full_fusion": 9.131431579589844e-05
+  },
+  "cpu_gpu_auc_differences": {
+    "box_only": {
+      "track_auc": 0.0,
+      "window_auc": 5.01806812269745e-06
+    },
+    "box_body": {
+      "track_auc": 0.0,
+      "window_auc": 3.0658492095048118e-06
+    },
+    "box_head": {
+      "track_auc": 0.0,
+      "window_auc": 1.3194307136865646e-06
+    },
+    "box_scene": {
+      "track_auc": 0.0,
+      "window_auc": 5.577768323883348e-07
+    },
+    "full_fusion": {
+      "track_auc": 1.4133077053557486e-05,
+      "window_auc": 3.85635361677128e-06
+    }
+  },
+  "same_device_probability_tolerance": 3e-06,
+  "cpu_gpu_probability_tolerance": 0.0001,
+  "cpu_gpu_auc_tolerance": 0.0001,
+  "head_rotation_difference_tolerance_degrees": 1.0,
+  "head_probability_difference_tolerance": 0.005,
+  "normalization_recomputed_from_unique_training_window_frames": true,
+  "head_real_rgb_samples_recomputed": 159,
+  "maximum_head_angle_error_degrees": 0.46346473693847656,
+  "maximum_head_rotation_difference_degrees": 0.47663648746167075,
+  "maximum_head_probability_error": 0.0005815625190734863,
+  "body_and_head_input_hashes_unchanged": true,
+  "github_updated": false
+}
